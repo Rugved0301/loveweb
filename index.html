@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to bottom,#ffb6c1,#ffe4e1);
+    text-align:center;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:30px;
+}
+
+.active{
+    display:block;
+}
+
+h1,h2{
+    color:#d63384;
+}
+
+input{
+    padding:10px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    padding:10px 20px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#ff4d6d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.gallery{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.gallery img{
+    width:220px;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    cursor:pointer;
+    border:4px solid white;
+    transition:0.3s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+.envelope{
+    font-size:120px;
+    cursor:pointer;
+}
+
+.letter-img{
+    max-width:90%;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page active">
+    <h1>❤️ Welcome My Love ❤️</h1>
+
+    <h2>Enter Our Secret Passcode</h2>
+
+    <input type="password" id="passcode" placeholder="Passcode">
+
+    <br>
+
+    <button onclick="checkPasscode()">Enter</button>
+
+    <p id="passError" style="color:red;"></p>
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page">
+
+    <h1>💕 Which Picture Is My Favorite? 💕</h1>
+
+    <div class="gallery">
+
+        <img src="images/photo1.jpg" onclick="wrongPic()">
+
+        <img src="images/photo2.jpg" onclick="correctPic()">
+
+        <img src="images/photo3.jpg" onclick="wrongPic()">
+
+        <img src="images/photo4.jpg" onclick="wrongPic()">
+
+    </div>
+
+    <p id="picError" style="color:red;"></p>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page">
+
+    <h1>💌 A Letter For You 💌</h1>
+
+    <p>Click the envelope to open it</p>
+
+    <div class="envelope" onclick="openLetter()">
+        ✉️
+    </div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div id="page4" class="page">
+
+    <h1>❤️ My Love Letter ❤️</h1>
+
+    <img src="images/letter.jpg" class="letter-img">
+
+</div>
+
+<script>
+
+function checkPasscode(){
+
+    let pass=document.getElementById("passcode").value;
+
+    if(pass==="0301"){
+
+        document.getElementById("page1").classList.remove("active");
+
+        document.getElementById("page2").classList.add("active");
+
+    }
+
+    else{
+
+        document.getElementById("passError").innerText="Wrong Passcode ❤️";
+
+    }
+}
+
+function wrongPic(){
+
+    document.getElementById("picError").innerText="Oops! That's not my favorite one ❤️";
+
+}
+
+function correctPic(){
+
+    document.getElementById("page2").classList.remove("active");
+
+    document.getElementById("page3").classList.add("active");
+
+}
+
+function openLetter(){
+
+    document.getElementById("page3").classList.remove("active");
+
+    document.getElementById("page4").classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
